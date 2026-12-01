@@ -198,10 +198,13 @@ INTERNAL_IPS = env.list("INTERNAL_IPS", default=["127.0.0.1"])
 
 EMAIL_HOST = env("EMAIL_HOST", default="localhost")
 EMAIL_PORT = env.int("EMAIL_PORT", default=25)
-EMAIL_BACKEND = (
-    "django.core.mail.backends.console.EmailBackend"
-    if DEBUG
-    else "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
+EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
+EMAIL_USE_TLS = env.bool("EMAIL_USE_TLS", default=False)
+EMAIL_USE_SSL = env.bool("EMAIL_USE_SSL", default=False)
+EMAIL_TIMEOUT = env.int("EMAIL_TIMEOUT", default=None)
+EMAIL_BACKEND = env(
+    "EMAIL_BACKEND", default="django.core.mail.backends.console.EmailBackend"
 )
 EMAIL_DONOTREPLY = env("EMAIL_DONOTREPLY", default="do-not-reply@daisy.lcsb.uni.lu")
 
@@ -299,6 +302,11 @@ LOGGING = {
             "level": LOG_LEVEL,
             "propagate": True,
         },
+        "notification": {
+            "handlers": ["mail_admins", "console", "logfile"],
+            "level": LOG_LEVEL,
+            "propagate": True,
+        },
     },
 }
 
@@ -341,7 +349,9 @@ FACET_FIELDS = {
 
 # Notifications settings
 NOTIFICATIONS_DISABLED = env.bool("NOTIFICATIONS_DISABLED", default=False)
-ADMIN_NOTIFICATIONS_EMAIL = env("ADMIN_NOTIFICATIONS_EMAIL", default="")
+ADMIN_NOTIFICATIONS_EMAIL = env(
+    "ADMIN_NOTIFICATIONS_EMAIL", default="lcsb.sysadmins+daisy@uni.lu"
+)
 
 # Placeholders on login page
 LOGIN_USERNAME_PLACEHOLDER = env("LOGIN_USERNAME_PLACEHOLDER", default="")

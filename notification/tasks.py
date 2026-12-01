@@ -113,6 +113,8 @@ def send_notifications_for_user_upcoming_events(
 
     users = get_user_model().objects.all()
 
+    failed_users = []
+
     for user in users:
         if only_one_day:
             notifications_exec_date = Notification.objects.filter(
@@ -161,7 +163,13 @@ def send_notifications_for_user_upcoming_events(
                 f"Failed: An error occurred while sending upcoming events Email notification for user {user.full_name}."
                 f" Error: {e}"
             )
+            failed_users.append(user.full_name)
         finally:
             # report error to admin
             report_notifications_upcoming_events_errors_for_admin(user, exec_date)
             continue
+
+    if failed_users:
+        raise RuntimeError(
+            f"Failed to send upcoming events notification email to: {', '.join(failed_users)}"
+        )
