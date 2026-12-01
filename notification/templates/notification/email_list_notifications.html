@@ -39,7 +39,7 @@
                                 {% endwith %}
                             </td>
                             <td style="text-align: left; padding: 10px;border-bottom: 1px solid #d3d3d3;">{{ notif.message }}</td>
-                            <td style="text-align: left; padding: 10px;border-bottom: 1px solid #d3d3d3;">{{ notif.on }}</td>
+                            <td style="text-align: left; padding: 10px;border-bottom: 1px solid #d3d3d3;">{{ notif.on|date:"M j, Y" }}</td>
                         </tr>
                     {% endfor %}
                 </table>
