@@ -24,9 +24,7 @@ def migrate_domain_type_to_document_type(apps, schema_editor):
     DocumentType = apps.get_model("core", "DocumentType")
 
     for domain_type, document_type_name in DOMAIN_TYPE_TO_DOCUMENT_TYPE_NAME.items():
-        document_type, _ = DocumentType.objects.get_or_create(
-            name=document_type_name
-        )
+        document_type, _ = DocumentType.objects.get_or_create(name=document_type_name)
         Document.objects.filter(domain_type=domain_type).update(
             document_type=document_type
         )
