@@ -52,7 +52,7 @@
                     <dt class="mt-4 first:mt-0 sm:mt-0 text-sm font-medium text-gray-500">Duration</dt>
                     <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900">{% if project.start_date or project.end_date %}{{ project.start_date|default:"?" }} &ndash; {{ project.end_date|default:"ongoing" }}{% else %}-{% endif %}</dd>
                     <dt class="mt-4 first:mt-0 sm:mt-0 text-sm font-medium text-gray-500">Project web page</dt>
-                    <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900">{% if project.project_web_page %}<a class="text-primary-700 hover:underline" href="{{ project.project_web_page }}" rel="noopener">{{ project.project_web_page }}</a>{% else %}-{% endif %}</dd>
+                    <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900">{% if project.project_web_page %}<a class="text-primary-700 underline" href="{{ project.project_web_page }}" rel="noopener">{{ project.project_web_page }}</a>{% else %}-{% endif %}</dd>
                     <dt class="mt-4 first:mt-0 sm:mt-0 text-sm font-medium text-gray-500">Funding resources</dt>
                     <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900">{{ project.funding_sources.all|join:", "|default:'-' }}</dd>
                     
@@ -108,13 +108,13 @@
                     <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900">
                         {% if project.child_projects.all %}
                             {% for prj in project.child_projects.all %}
-                                <a class="text-primary-700 hover:underline" href="{% url 'project' pk=prj.pk %}">{{ prj }}</a>
+                                <a class="text-primary-700 underline" href="{% url 'project' pk=prj.pk %}">{{ prj }}</a>
                             {% endfor %}
                         {% else %}-{% endif %}
                     </dd>
                     <dt class="mt-4 first:mt-0 sm:mt-0 text-sm font-medium text-gray-500">Umbrella project</dt>
                     <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900">
-                        {% if project.umbrella_project %}<a class="text-primary-700 hover:underline" href="{% url 'project' pk=project.umbrella_project.pk %}">{{ project.umbrella_project }}</a>{% else %}-{% endif %}
+                        {% if project.umbrella_project %}<a class="text-primary-700 underline" href="{% url 'project' pk=project.umbrella_project.pk %}">{{ project.umbrella_project }}</a>{% else %}-{% endif %}
                     </dd>
                 </dl>
             </div>
@@ -124,9 +124,9 @@
                 <h2 class="{{ title2 }} mb-4"><i data-lucide="shield" class="h-6 w-6"></i> Ethics</h2>
                 <dl class="sm:grid sm:grid-cols-[12rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-8 sm:gap-y-3">
                     <dt class="mt-4 first:mt-0 sm:mt-0 text-sm font-medium text-gray-500">Has national approval?</dt>
-                    <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900">{{ project.has_cner|yesno }} {% if project.cner_notes %}<a class="text-primary-700 hover:underline" href="#" data-toggle="modal" data-target="#modal" data-modal-content="{{ project.cner_notes }}" data-modal-title="National ethics approval notes">(view notes)</a>{% endif %}</dd>
+                    <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900">{{ project.has_cner|yesno }} {% if project.cner_notes %}<a class="text-primary-700 underline" href="#" data-toggle="modal" data-target="#modal" data-modal-content="{{ project.cner_notes }}" data-modal-title="National ethics approval notes">(view notes)</a>{% endif %}</dd>
                     <dt class="mt-4 first:mt-0 sm:mt-0 text-sm font-medium text-gray-500">Has institutional approval?</dt>
-                    <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900">{{ project.has_erp|yesno }} {% if project.erp_notes %}<a class="text-primary-700 hover:underline" href="#" data-toggle="modal" data-target="#modal" data-modal-content="{{ project.erp_notes }}" data-modal-title="Institutional ethics approval notes">(view notes)</a>{% endif %}</dd>
+                    <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900">{{ project.has_erp|yesno }} {% if project.erp_notes %}<a class="text-primary-700 underline" href="#" data-toggle="modal" data-target="#modal" data-modal-content="{{ project.erp_notes }}" data-modal-title="Institutional ethics approval notes">(view notes)</a>{% endif %}</dd>
                 </dl>
             </div>
         </div>
@@ -181,9 +181,9 @@
                 <ul class="divide-y divide-gray-200 rounded-sm border border-gray-200">
                     {% for contact in project.contacts.all %}
                         {% if can_edit %}
-                            <li class="px-3 py-2 deletable" data-delete-title="Remove contact from project" data-url="{% url 'remove_contact_from_project' pk=project.id contact_id=contact.pk %}"><a class="text-primary-700 hover:underline" href="{% url 'contact' pk=contact.id %}">{{ contact.full_name }}</a></li>
+                            <li class="px-3 py-2 deletable" data-delete-title="Remove contact from project" data-url="{% url 'remove_contact_from_project' pk=project.id contact_id=contact.pk %}"><a class="text-primary-700 underline" href="{% url 'contact' pk=contact.id %}">{{ contact.full_name }}</a></li>
                         {% else %}
-                            <li class="px-3 py-2"><a class="text-primary-700 hover:underline" href="{% url 'contact' pk=contact.id %}">{{ contact.full_name }}</a></li>
+                            <li class="px-3 py-2"><a class="text-primary-700 underline" href="{% url 'contact' pk=contact.id %}">{{ contact.full_name }}</a></li>
                         {% endif %}
                     {% endfor %}
                 </ul>
@@ -232,7 +232,7 @@
                             {% for dataset in project.datasets.all %}
                                 <tr class="odd:bg-gray-50">
                                     <td class="{{ td }}">{{ dataset.elu_accession|default:"" }}</td>
-                                    <td class="{{ td }}"><a class="text-primary-700 hover:underline" href="{% url 'dataset' pk=dataset.id %}">{{ dataset.title }}</a></td>
+                                    <td class="{{ td }}"><a class="text-primary-700 underline" href="{% url 'dataset' pk=dataset.id %}">{{ dataset.title }}</a></td>
                                     <td class="{{ td }}">
                                         {% for custodian in dataset.local_custodians.all %}
                                             <span class="inline-flex items-center rounded-xs border border-gray-200 bg-white px-2 py-0.5 text-xs text-gray-700">{{ custodian }}</span>
@@ -288,7 +288,7 @@
                         <tbody>
                             {% for contract in project.contracts.all %}
                                 <tr class="odd:bg-gray-50">
-                                    <td class="{{ td }}"><a class="text-primary-700 hover:underline" href="{% url 'contract' pk=contract.id %}">{{ contract.name|default:contract }}</a></td>
+                                    <td class="{{ td }}"><a class="text-primary-700 underline" href="{% url 'contract' pk=contract.id %}">{{ contract.name|default:contract }}</a></td>
                                     <td class="{{ td }}">{{ contract.comments|default:"-" }}</td>
                                     <td class="{{ td }}">
                                         {% if contract.partners.count > 2 %}

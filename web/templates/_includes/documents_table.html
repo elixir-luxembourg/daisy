@@ -21,7 +21,7 @@
                 <td class="{{ td }}">{{ file.get_domain_type_display }}</td>
                 <td class="{{ td }}">{{ file.expiry_date | default:'-' }}</td>
                 <td class="{{ td }}">{{ file.content_notes | default:'-' }}</td>
-                <td class="{{ td }}"><a class="text-primary-700 hover:underline" href="{% url 'document_download' pk=file.id %}">{{ file.shortname }}</a></td>
+                <td class="{{ td }}"><a class="text-primary-700 underline" href="{% url 'document_download' pk=file.id %}">{{ file.shortname }}</a></td>
                 <td class="{{ td }}">{{ file.size | filesizeformat }}</td>
                 {% if can_edit %}
                     <td id="document-action" class="{{ td }}">
