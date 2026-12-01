@@ -3,8 +3,6 @@ import typing
 import datetime
 from datetime import timedelta
 from typing import Optional
-from model_utils import Choices
-
 from django.db import models
 from django.conf import settings
 from django.db.models import Q
@@ -18,6 +16,7 @@ from django.core.files.storage import default_storage
 from django.urls import reverse
 
 from .utils import CoreModel
+from .document_type import DocumentType
 from core.utils import DaisyLogger
 from notification.models import Notification, NotificationVerb
 from notification import NotifyMixin
@@ -43,17 +42,6 @@ class Document(CoreModel, NotifyMixin):
     Represents a document
     """
 
-    type = Choices(
-        ("not_specified", "Not Specified"),
-        ("agreement", "Agreement"),
-        ("ethics_approval", "Ethics Approval"),
-        ("consent_form", "Consent Form"),
-        ("subject_information_sheet", "Subject Information Sheet"),
-        ("project_proposal", "Project Proposal"),
-        ("data_protection_impact_assessment", "Data Protection Impact Assessment"),
-        ("other", "Other"),
-    )
-
     class Meta:
         app_label = "core"
         get_latest_by = "added"
@@ -68,8 +56,12 @@ class Document(CoreModel, NotifyMixin):
     content_notes = models.TextField(
         verbose_name="Document Notes", blank=True, null=True
     )
-    domain_type = models.TextField(
-        verbose_name="Domain Type", choices=type, default=type.not_specified
+    document_type = models.ForeignKey(
+        DocumentType,
+        verbose_name="Document Type",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
     )
 
     expiry_date = models.DateField(
