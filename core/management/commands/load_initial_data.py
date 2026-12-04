@@ -97,11 +97,11 @@ class Command(BaseCommand):
     def create_document_types():
         print("Creating document types")
 
-        DocumentType.objects.all().delete()
         with open(os.path.join(FIXTURE_DIR, "document-types.json"), "r") as handler:
             data = json.load(handler)
             for document_types in data:
-                DocumentType.objects.get_or_create(**document_types)
+                if not DocumentType.objects.filter(**document_types).exists():
+                    DocumentType.objects.create(**document_types)
 
     @staticmethod
     def create_funding_sources():

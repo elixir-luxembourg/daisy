@@ -5,10 +5,10 @@ from django.db import migrations, models
 
 # Maps the old hardcoded Document.domain_type choices to DocumentType names.
 # Some map onto existing seeded DocumentType rows (core/fixtures/document-types.json),
-# others (not_specified, ethics_approval, project_proposal) have no matching row and
-# get created fresh by get_or_create below.
+# others (ethics_approval, project_proposal) have no matching row and get created
+# fresh below. not_specified is intentionally left out: those documents keep
+# document_type=NULL, same as a new document saved without a type chosen.
 DOMAIN_TYPE_TO_DOCUMENT_TYPE_NAME = {
-    "not_specified": "Not Specified",
     "agreement": "Contract/Agreement",
     "ethics_approval": "Ethics Approval",
     "consent_form": "Consent Form Template",
@@ -24,7 +24,11 @@ def migrate_domain_type_to_document_type(apps, schema_editor):
     DocumentType = apps.get_model("core", "DocumentType")
 
     for domain_type, document_type_name in DOMAIN_TYPE_TO_DOCUMENT_TYPE_NAME.items():
-        document_type, _ = DocumentType.objects.get_or_create(name=document_type_name)
+        document_type = (
+            DocumentType.objects.filter(name=document_type_name).order_by("pk").first()
+        )
+        if document_type is None:
+            document_type = DocumentType.objects.create(name=document_type_name)
         Document.objects.filter(domain_type=domain_type).update(
             document_type=document_type
         )
