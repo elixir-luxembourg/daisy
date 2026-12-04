@@ -30,7 +30,7 @@
         <dl class="sm:grid sm:grid-cols-[12rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-8 sm:gap-y-3">
                     {% if contract.project %}
                         <dt class="mt-4 first:mt-0 sm:mt-0 text-sm font-medium text-gray-500">Project:</dt>
-                        <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900"><a class="text-primary-700 hover:underline" href="{% url 'project' pk=contract.project.id %}">{{ contract.project }}</a></dd>
+                        <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900"><a class="text-primary-700 underline hover:text-primary-950" href="{% url 'project' pk=contract.project.id %}">{{ contract.project }}</a></dd>
                     {% endif %}
                     <dt class="mt-4 first:mt-0 sm:mt-0 text-sm font-medium text-gray-500">Local custodians</dt>
                     <dd class="mt-1 sm:mt-0 flex flex-wrap gap-1">
@@ -68,7 +68,7 @@
                     <tbody>
                     {% for partner_role in contract.partners_roles.all %}
                         <tr class="odd:bg-gray-50">
-                            <td class="{{ td }}"><a class="text-primary-700 hover:underline" href="{% url 'partner' pk=partner_role.partner_id %}">{{ partner_role.partner.name }}</a></td>
+                            <td class="{{ td }}"><a class="text-primary-700 underline hover:text-primary-950" href="{% url 'partner' pk=partner_role.partner_id %}">{{ partner_role.partner.name }}</a></td>
                             <td class="{{ td }}">{{ partner_role.comments }}</td>
                             <td class="{{ td }}">{{ partner_role.roles.all|join:", " }}</td>
                             <td class="{{ td }}">
@@ -144,7 +144,7 @@
                 <ul class="divide-y divide-gray-200 rounded-sm border border-gray-200">
                     {% for share in contract.shares.all %}
                         <li class="grid gap-2 px-3 py-2 md:grid-cols-2">
-                            <p><a class="text-primary-700 hover:underline" href="{% url 'dataset' pk=share.dataset.pk %}">{{ share.dataset }}</a></p>
+                            <p><a class="text-primary-700 underline hover:text-primary-950" href="{% url 'dataset' pk=share.dataset.pk %}">{{ share.dataset }}</a></p>
                             <p>{{ share.share_notes }}</p>
                         </li>
                     {% endfor %}
@@ -178,7 +178,7 @@
                     {% for dac in dacs %}
                         <li class="flex flex-wrap items-center justify-between gap-3 px-3 py-2">
                             <div class="min-w-0">
-                                <a class="font-medium text-primary-950 hover:underline" href="{% url 'dac' pk=dac.id %}">{{ dac.title }}</a>
+                                <a class="font-medium text-primary-950 underline hover:text-primary-600" href="{% url 'dac' pk=dac.id %}">{{ dac.title }}</a>
                                 <p class="truncate text-xs text-gray-500">{{ dac.members.count }} member{{ dac.members.count|pluralize }} &middot; {{ dac.datasets.count }} dataset{{ dac.datasets.count|pluralize }} &middot; updated {{ dac.updated|date:"j M Y" }}</p>
                             </div>
                             <span class="flex flex-wrap gap-1">
