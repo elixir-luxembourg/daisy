@@ -17,23 +17,23 @@
         </div>
         <dl class="sm:grid sm:grid-cols-[12rem_minmax(0,1fr)] sm:items-baseline sm:gap-x-8 sm:gap-y-3">
                     <dt class="mt-4 first:mt-0 sm:mt-0 text-sm font-medium text-gray-500">Parent Dataset</dt>
-                    <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900"><a class="text-primary-700 underline" href="{% url 'dataset' pk=object.dataset.id %}">{{ object.dataset.title }}</a></dd>
+                    <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900"><a class="text-primary-700 underline hover:text-primary-950" href="{% url 'dataset' pk=object.dataset.id %}">{{ object.dataset.title }}</a></dd>
 
                     {% if object.dataset.project %}
                         <dt class="mt-4 first:mt-0 sm:mt-0 text-sm font-medium text-gray-500">Project</dt>
-                        <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900"><a class="text-primary-700 underline" href="{% url 'project' pk=object.dataset.project.pk %}">{{ object.dataset.project }}</a></dd>
+                        <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900"><a class="text-primary-700 underline hover:text-primary-950" href="{% url 'project' pk=object.dataset.project.pk %}">{{ object.dataset.project }}</a></dd>
                     {% endif %}
 
                     <dt class="mt-4 first:mt-0 sm:mt-0 text-sm font-medium text-gray-500">Source Contract</dt>
                     {% if object.contract %}
-                        <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900"><a class="text-primary-700 underline" href="{% url 'contract' pk=object.contract.id %}">{{ object.contract }}</a></dd>
+                        <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900"><a class="text-primary-700 underline hover:text-primary-950" href="{% url 'contract' pk=object.contract.id %}">{{ object.contract }}</a></dd>
                     {% else %}
                         <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900">No source contract</dd>
                     {% endif %}
 
                     {% if object.partner %}
                         <dt class="mt-4 first:mt-0 sm:mt-0 text-sm font-medium text-gray-500">Partner:</dt>
-                        <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900"><a class="text-primary-700 underline" href="{% url 'partner' pk=object.partner.id %}">{{ object.partner|default:"-" }}</a></dd>
+                        <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900"><a class="text-primary-700 underline hover:text-primary-950" href="{% url 'partner' pk=object.partner.id %}">{{ object.partner|default:"-" }}</a></dd>
                     {% endif %}
 
                     <dt class="mt-4 first:mt-0 sm:mt-0 text-sm font-medium text-gray-500">Derived/re-used from:</dt>

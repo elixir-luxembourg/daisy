@@ -25,9 +25,9 @@
                         <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900">{{ dac.description }}</dd>
                     {% endif %}
                     <dt class="mt-4 first:mt-0 sm:mt-0 text-sm font-medium text-gray-500">Contract</dt>
-                    <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900">{% if dac.contract %}<a class="text-primary-700 underline" href="{% url 'contract' pk=dac.contract.pk %}">{{ dac.contract }}</a>{% else %}-{% endif %}</dd>
+                    <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900">{% if dac.contract %}<a class="text-primary-700 underline hover:text-primary-950" href="{% url 'contract' pk=dac.contract.pk %}">{{ dac.contract }}</a>{% else %}-{% endif %}</dd>
                     <dt class="mt-4 first:mt-0 sm:mt-0 text-sm font-medium text-gray-500">Project</dt>
-                    <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900">{% if dac.contract.project %}<a class="text-primary-700 underline" href="{% url 'project' pk=dac.contract.project.pk %}">{{ dac.contract.project }}</a>{% else %}-{% endif %}</dd>
+                    <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900">{% if dac.contract.project %}<a class="text-primary-700 underline hover:text-primary-950" href="{% url 'project' pk=dac.contract.project.pk %}">{{ dac.contract.project }}</a>{% else %}-{% endif %}</dd>
                     <dt class="mt-4 first:mt-0 sm:mt-0 text-sm font-medium text-gray-500">Local custodians</dt>
                     <dd class="mt-1 sm:mt-0 flex flex-wrap gap-1">
                         {% for local_custodian in local_custodians %}
@@ -70,7 +70,7 @@
                         <tbody>
                         {% for member in memberships %}
                             <tr class="odd:bg-gray-50">
-                                <td class="{{ td }}"><a class="text-primary-700 underline" href="{% url 'contact' pk=member.contact.id %}">{{ member.contact.full_name }}</a></td>
+                                <td class="{{ td }}"><a class="text-primary-700 underline hover:text-primary-950" href="{% url 'contact' pk=member.contact.id %}">{{ member.contact.full_name }}</a></td>
                                 <td class="{{ td }}">{{ member.contact.email }}</td>
                                 <td class="{{ td }}">
                                     <span class="flex flex-wrap gap-1">
@@ -130,7 +130,7 @@
             {% if datasets %}
                 <ul class="py-1 text-left">
                     {% for dataset in datasets %}
-                        <li><a class="text-primary-700 underline" href="{% url 'dataset' pk=dataset.id %}">{{ dataset.title }}</a></li>
+                        <li><a class="text-primary-700 underline hover:text-primary-950" href="{% url 'dataset' pk=dataset.id %}">{{ dataset.title }}</a></li>
                     {% endfor %}
                 </ul>
             {% else %}

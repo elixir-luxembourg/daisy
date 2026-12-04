@@ -53,7 +53,7 @@
                     </dd>
                     <dt class="mt-4 first:mt-0 sm:mt-0 text-sm font-medium text-gray-500">Project</dt>
                     <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900">
-                        {% if dataset.project %}<a class="text-primary-700 underline" href="{% url 'project' pk=dataset.project.pk %}">{{ dataset.project }}</a>{% else %}-{% endif %}
+                        {% if dataset.project %}<a class="text-primary-700 underline hover:text-primary-950" href="{% url 'project' pk=dataset.project.pk %}">{{ dataset.project }}</a>{% else %}-{% endif %}
                     </dd>
                     <dt class="mt-4 first:mt-0 sm:mt-0 text-sm font-medium text-gray-500">Other external id(s)</dt>
                     <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900">{{ dataset.other_external_id|default:'-' }}</dd>
@@ -118,7 +118,7 @@
                         <tbody>
                         {% for data_declaration in dataset.data_declarations.all %}
                             <tr class="odd:bg-gray-50">
-                                <td class="{{ td }}"><a class="text-primary-700 underline" href="{% url 'data_declaration' pk=data_declaration.id %}"><strong>{{ data_declaration.title }}</strong></a></td>
+                                <td class="{{ td }}"><a class="text-primary-700 underline hover:text-primary-950" href="{% url 'data_declaration' pk=data_declaration.id %}"><strong>{{ data_declaration.title }}</strong></a></td>
                                 <td class="{{ td }}">{{ data_declaration.cohorts.all|join:', ' }}</td>
                                 <td class="{{ td }}">{{ data_declaration.partner }}</td>
                                 <td class="{{ td }}">{% if data_declaration.data_types %}{{ data_declaration.data_types|join:', ' }}{% else %}<span class="text-danger-700">missing</span>{% endif %}</td>
@@ -362,7 +362,7 @@
                             <td class="{{ td }}">{{ access.grant_expires_on|default:"-" }}</td>
                             <td class="{{ td }}">
                                 {% if access.application_id %}
-                                    <a class="text-primary-700 underline" href="{{ rems_application_url }}{{ access.application_id }}">{{ access.application_external_id }}</a>
+                                    <a class="text-primary-700 underline hover:text-primary-950" href="{{ rems_application_url }}{{ access.application_id }}">{{ access.application_external_id }}</a>
                                 {% else %}-{% endif %}
                             </td>
                             {% if can_edit %}
