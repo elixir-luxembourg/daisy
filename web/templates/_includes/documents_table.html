@@ -18,7 +18,7 @@
         <tbody>
         {% for file in datafiles %}
             <tr class="odd:bg-gray-50">
-                <td class="{{ td }}">{{ file.get_domain_type_display }}</td>
+                <td class="{{ td }}">{{ file.document_type|default:"-" }}</td>
                 <td class="{{ td }}">{{ file.expiry_date | default:'-' }}</td>
                 <td class="{{ td }}">{{ file.content_notes | default:'-' }}</td>
                 <td class="{{ td }}"><a class="text-primary-700 hover:underline" href="{% url 'document_download' pk=file.id %}">{{ file.shortname }}</a></td>
