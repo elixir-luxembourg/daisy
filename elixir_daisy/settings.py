@@ -357,6 +357,9 @@ NOTIFICATIONS_DISABLED = env.bool("NOTIFICATIONS_DISABLED", default=False)
 ADMIN_NOTIFICATIONS_EMAIL = env(
     "ADMIN_NOTIFICATIONS_EMAIL", default="lcsb.sysadmins+daisy@uni.lu"
 )
+ADMINS = (
+    [("DAISY Admin", ADMIN_NOTIFICATIONS_EMAIL)] if ADMIN_NOTIFICATIONS_EMAIL else []
+)
 
 # Placeholders on login page
 LOGIN_USERNAME_PLACEHOLDER = env("LOGIN_USERNAME_PLACEHOLDER", default="")
