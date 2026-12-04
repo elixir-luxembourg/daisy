@@ -265,6 +265,9 @@ class Access(CoreModel, NotifyMixin):
     def display_name(self) -> str:
         return f"{self.dataset} | {self.user or self.contact}"
 
+    def related_entity_display(self) -> str:
+        return f"Dataset: {self.dataset}"
+
     def get_absolute_url(self) -> str:
         return self.dataset.get_absolute_url()
 
@@ -315,7 +318,7 @@ class Access(CoreModel, NotifyMixin):
         dispatch_by_email = user.notification_setting.send_email
         dispatch_in_app = user.notification_setting.send_in_app
 
-        msg = f"Access for {obj.dataset.title} of the user {obj.user or obj.contact} is expiring."
+        msg = f"Access granted to {obj.user or obj.contact} is expiring."
         on = obj.grant_expires_on
 
         logger.info(f"Creating a notification for {user} : {msg}")

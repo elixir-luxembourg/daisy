@@ -139,6 +139,15 @@ class Notification(models.Model):
                 if hasattr(self.content_object, "display_name")
                 else self.content_object.__str__()
             ),
+            "relatedEntityDisplayName": (
+                self.content_object.related_entity_display()
+                if hasattr(self.content_object, "related_entity_display")
+                else (
+                    self.content_object.display_name()
+                    if hasattr(self.content_object, "display_name")
+                    else self.content_object.__str__()
+                )
+            ),
             "objectUrl": self.get_absolute_url() or "",
         }
 
