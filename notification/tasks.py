@@ -1,8 +1,8 @@
+import logging
 from datetime import datetime
 from collections import defaultdict
 
 from celery import shared_task
-from celery.utils.log import get_task_logger
 from django.conf import settings
 from django.contrib.auth import get_user_model
 
@@ -11,7 +11,7 @@ from notification.email_sender import send_the_email
 from notification.models import Notification
 
 
-logger = get_task_logger(__name__)
+logger = logging.getLogger(__name__)
 
 
 @shared_task
