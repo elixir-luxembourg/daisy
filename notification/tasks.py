@@ -1,8 +1,8 @@
+import logging
 from datetime import datetime
 from collections import defaultdict
 
 from celery import shared_task
-from celery.utils.log import get_task_logger
 from django.conf import settings
 from django.contrib.auth import get_user_model
 
@@ -11,7 +11,7 @@ from notification.email_sender import send_the_email
 from notification.models import Notification
 
 
-logger = get_task_logger(__name__)
+logger = logging.getLogger(__name__)
 
 
 @shared_task
@@ -56,9 +56,6 @@ def report_notifications_upcoming_events_errors_for_admin(
 
     # Send email to admin in case of errors
     if notifications_not_processed:
-        logger.error("Some notification are not processed: ")
-        logger.error(notifications_not_processed)
-
         notifications_not_processed_by_content_type = defaultdict(list)
 
         for notif in notifications_not_processed:
@@ -113,6 +110,8 @@ def send_notifications_for_user_upcoming_events(
 
     users = get_user_model().objects.all()
 
+    failed_users = []
+
     for user in users:
         if only_one_day:
             notifications_exec_date = Notification.objects.filter(
@@ -161,7 +160,13 @@ def send_notifications_for_user_upcoming_events(
                 f"Failed: An error occurred while sending upcoming events Email notification for user {user.full_name}."
                 f" Error: {e}"
             )
+            failed_users.append(user.email)
         finally:
             # report error to admin
             report_notifications_upcoming_events_errors_for_admin(user, exec_date)
             continue
+
+    if failed_users:
+        raise RuntimeError(
+            f"Failed to send upcoming events notification email to: {', '.join(failed_users)}"
+        )
