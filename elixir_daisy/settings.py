@@ -212,6 +212,7 @@ EMAIL_BACKEND = env(
     ),
 )
 EMAIL_DONOTREPLY = env("EMAIL_DONOTREPLY", default="do-not-reply@daisy.lcsb.uni.lu")
+SERVER_EMAIL = env("SERVER_EMAIL", default=EMAIL_DONOTREPLY)
 
 # server settings
 SERVER_SCHEME = "https"

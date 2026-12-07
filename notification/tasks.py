@@ -56,9 +56,6 @@ def report_notifications_upcoming_events_errors_for_admin(
 
     # Send email to admin in case of errors
     if notifications_not_processed:
-        logger.error("Some notification are not processed: ")
-        logger.error(notifications_not_processed)
-
         notifications_not_processed_by_content_type = defaultdict(list)
 
         for notif in notifications_not_processed:
@@ -163,7 +160,7 @@ def send_notifications_for_user_upcoming_events(
                 f"Failed: An error occurred while sending upcoming events Email notification for user {user.full_name}."
                 f" Error: {e}"
             )
-            failed_users.append(user.full_name)
+            failed_users.append(user.email)
         finally:
             # report error to admin
             report_notifications_upcoming_events_errors_for_admin(user, exec_date)
