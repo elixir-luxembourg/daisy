@@ -122,6 +122,11 @@ class Notification(models.Model):
             if hasattr(self.recipient, "to_json")
             else {"id": self.recipient.id, "name": self.recipient.get_full_name()}
         )
+        object_display_name = (
+            self.content_object.display_name()
+            if hasattr(self.content_object, "display_name")
+            else self.content_object.__str__()
+        )
         return {
             "id": self.id,
             "recipient": user_json,
@@ -134,19 +139,11 @@ class Notification(models.Model):
             "message": self.message,
             "objectType": self.content_type.model,
             "objectClass": self.content_type.name,
-            "objectDisplayName": (
-                self.content_object.display_name()
-                if hasattr(self.content_object, "display_name")
-                else self.content_object.__str__()
-            ),
+            "objectDisplayName": object_display_name,
             "relatedEntityDisplayName": (
                 self.content_object.related_entity_display()
                 if hasattr(self.content_object, "related_entity_display")
-                else (
-                    self.content_object.display_name()
-                    if hasattr(self.content_object, "display_name")
-                    else self.content_object.__str__()
-                )
+                else object_display_name
             ),
             "objectUrl": self.get_absolute_url() or "",
         }
