@@ -18,6 +18,7 @@ from test.factories import (
     PartnerFactory,
     CohortFactory,
     ContractFactory,
+    ContactFactory,
 )
 from core.constants import Permissions
 from core.models import DiseaseTerm
@@ -175,6 +176,155 @@ def test_project_export_api_with_fields():
     assert response.status_code == 200
     assert len(test_project) == 15
     assert "description" in test_project
+
+
+def test_projects_filter_by_contact_email():
+    contact = ContactFactory(email="member@example.com")
+    project_with_contact = ProjectFactory(title="Has Contact")
+    project_with_contact.contacts.add(contact)
+    other_project = ProjectFactory(title="Other Project")
+
+    endpoint = EndpointFactory()
+    for project in (project_with_contact, other_project):
+        ExposureFactory(endpoint=endpoint, dataset=DatasetFactory(project=project))
+
+    path = reverse("api_projects")
+    request = RequestFactory().get(
+        path, {"API_KEY": endpoint.api_key, "contact_email": "member@example.com"}
+    )
+    response = api.projects(request)
+    items = loads(response.content).get("items")
+
+    assert response.status_code == 200
+    assert len(items) == 1
+    assert items[0]["name"] == "Has Contact"
+
+
+def test_projects_filter_by_local_custodian_email():
+    custodian = UserFactory(email="custodian@example.com")
+    project_with_custodian = ProjectFactory(
+        title="Has Custodian", local_custodians=[custodian]
+    )
+    other_project = ProjectFactory(title="Other Project")
+
+    endpoint = EndpointFactory()
+    for project in (project_with_custodian, other_project):
+        ExposureFactory(endpoint=endpoint, dataset=DatasetFactory(project=project))
+
+    path = reverse("api_projects")
+    request = RequestFactory().get(
+        path, {"API_KEY": endpoint.api_key, "contact_email": "custodian@example.com"}
+    )
+    response = api.projects(request)
+    items = loads(response.content).get("items")
+
+    assert response.status_code == 200
+    assert len(items) == 1
+    assert items[0]["name"] == "Has Custodian"
+
+
+def test_projects_filter_by_company_personnel_email():
+    personnel = UserFactory(email="personnel@example.com")
+    project_with_personnel = ProjectFactory(title="Has Personnel")
+    project_with_personnel.company_personnel.add(personnel)
+    other_project = ProjectFactory(title="Other Project")
+
+    endpoint = EndpointFactory()
+    for project in (project_with_personnel, other_project):
+        ExposureFactory(endpoint=endpoint, dataset=DatasetFactory(project=project))
+
+    path = reverse("api_projects")
+    request = RequestFactory().get(
+        path, {"API_KEY": endpoint.api_key, "contact_email": "personnel@example.com"}
+    )
+    response = api.projects(request)
+    items = loads(response.content).get("items")
+
+    assert response.status_code == 200
+    assert len(items) == 1
+    assert items[0]["name"] == "Has Personnel"
+
+
+def test_projects_filter_by_oidc_id():
+    custodian = UserFactory(oidc_id="oidc-12345")
+    project_with_custodian = ProjectFactory(
+        title="Has Custodian", local_custodians=[custodian]
+    )
+    other_project = ProjectFactory(title="Other Project")
+
+    endpoint = EndpointFactory()
+    for project in (project_with_custodian, other_project):
+        ExposureFactory(endpoint=endpoint, dataset=DatasetFactory(project=project))
+
+    path = reverse("api_projects")
+    request = RequestFactory().get(
+        path, {"API_KEY": endpoint.api_key, "oidc_id": "oidc-12345"}
+    )
+    response = api.projects(request)
+    items = loads(response.content).get("items")
+
+    assert response.status_code == 200
+    assert len(items) == 1
+    assert items[0]["name"] == "Has Custodian"
+
+
+def test_projects_filter_by_contact_email_no_match():
+    project = ProjectFactory(title="Unrelated Project")
+    endpoint = EndpointFactory()
+    ExposureFactory(endpoint=endpoint, dataset=DatasetFactory(project=project))
+
+    path = reverse("api_projects")
+    request = RequestFactory().get(
+        path, {"API_KEY": endpoint.api_key, "contact_email": "nobody@example.com"}
+    )
+    response = api.projects(request)
+    items = loads(response.content).get("items")
+
+    assert response.status_code == 200
+    assert len(items) == 0
+
+
+def test_projects_filter_by_contact_email_is_case_insensitive():
+    custodian = UserFactory(email="custodian@example.com")
+    project = ProjectFactory(title="Has Custodian", local_custodians=[custodian])
+
+    endpoint = EndpointFactory()
+    ExposureFactory(endpoint=endpoint, dataset=DatasetFactory(project=project))
+
+    path = reverse("api_projects")
+    request = RequestFactory().get(
+        path, {"API_KEY": endpoint.api_key, "contact_email": "Custodian@Example.com"}
+    )
+    response = api.projects(request)
+    items = loads(response.content).get("items")
+
+    assert response.status_code == 200
+    assert len(items) == 1
+    assert items[0]["name"] == "Has Custodian"
+
+
+def test_projects_filter_by_contact_email_and_oidc_id_is_or():
+    custodian = UserFactory(email="custodian@example.com", oidc_id=None)
+    project = ProjectFactory(title="Has Custodian", local_custodians=[custodian])
+
+    endpoint = EndpointFactory()
+    ExposureFactory(endpoint=endpoint, dataset=DatasetFactory(project=project))
+
+    path = reverse("api_projects")
+    request = RequestFactory().get(
+        path,
+        {
+            "API_KEY": endpoint.api_key,
+            "contact_email": "custodian@example.com",
+            "oidc_id": "unrelated-oidc-id",
+        },
+    )
+    response = api.projects(request)
+    items = loads(response.content).get("items")
+
+    assert response.status_code == 200
+    assert len(items) == 1
+    assert items[0]["name"] == "Has Custodian"
 
 
 def test_partners_public_access():

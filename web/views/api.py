@@ -9,7 +9,7 @@ from django.core.exceptions import ImproperlyConfigured
 from django.core.paginator import Paginator
 from django.http import JsonResponse, HttpResponse
 from django.views.decorators.csrf import csrf_exempt
-from django.db.models import Count
+from django.db.models import Count, Q
 from django.contrib.auth.hashers import get_hasher
 from django.contrib.auth.decorators import login_not_required
 from guardian.shortcuts import get_objects_for_user
@@ -41,6 +41,18 @@ def create_error_response(
         more = {}
     body = {"status": "Error", "description": message}
     return JsonResponse({**more, **body}, status=status)
+
+
+def match_person_relation(field_name: str, value: str) -> Q:
+    """
+    Matches a Project whose contacts, local_custodians, or company_personnel
+    has the given value (case-insensitive) for the given field name.
+    """
+    return (
+        Q(**{f"contacts__{field_name}__iexact": value})
+        | Q(**{f"local_custodians__{field_name}__iexact": value})
+        | Q(**{f"company_personnel__{field_name}__iexact": value})
+    )
 
 
 def filter_by_user_permissions(request, queryset, model_name):
@@ -268,6 +280,20 @@ def projects(request):
     if "project_id" in request.GET:
         project_id = request.GET.get("project_id", "")
         objects = objects.filter(id=project_id)
+    if "contact_email" in request.GET or "oidc_id" in request.GET:
+        person_conditions = []
+        if "contact_email" in request.GET:
+            person_conditions.append(
+                match_person_relation("email", request.GET.get("contact_email", ""))
+            )
+        if "oidc_id" in request.GET:
+            person_conditions.append(
+                match_person_relation("oidc_id", request.GET.get("oidc_id", ""))
+            )
+        person_q = person_conditions[0]
+        for condition in person_conditions[1:]:
+            person_q |= condition
+        objects = objects.filter(person_q).distinct()
 
     exporter = ProjectsExporter(
         objects=objects,
