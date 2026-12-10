@@ -39,7 +39,7 @@
                     <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900">{{ contact.type }}</dd>
 
                     <dt class="mt-4 first:mt-0 sm:mt-0 text-sm font-medium text-gray-500">Email</dt>
-                    <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900"><a class="text-primary-700 hover:underline" href="mailto:{{ contact.email }}">{{ contact.email }}</a></dd>
+                    <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900"><a class="text-primary-700 underline hover:text-primary-950" href="mailto:{{ contact.email }}">{{ contact.email }}</a></dd>
                     <dt class="mt-4 first:mt-0 sm:mt-0 text-sm font-medium text-gray-500">Address</dt>
                     <dd class="mt-0.5 sm:mt-0 text-sm text-primary-900">{{ contact.address|default:'-' }}</dd>
                     <dt class="mt-4 first:mt-0 sm:mt-0 text-sm font-medium text-gray-500">Phone</dt>
@@ -91,7 +91,7 @@
                 <h2 class="{{ title2 }}">DACs the contact is member of</h2>
                 <ul class="py-1 text-left">
                     {% for dac in dacs %}
-                        <li><a class="text-primary-700 hover:underline" href="{% url 'dac' pk=dac.id %}">{{ dac.title }}</a></li>
+                        <li><a class="text-primary-700 underline hover:text-primary-950" href="{% url 'dac' pk=dac.id %}">{{ dac.title }}</a></li>
                     {% endfor %}
                 </ul>
             </div>

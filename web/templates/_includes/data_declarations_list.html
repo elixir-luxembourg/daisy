@@ -13,7 +13,7 @@
                 <tr class="odd:bg-gray-50">
                     <td class="{{ td }}">{{ data_declaration.title }}</td>
                     <td class="{{ td }}">
-                        <a class="text-primary-700 hover:underline" href="{% url 'dataset' pk=data_declaration.dataset.id %}">
+                        <a class="text-primary-700 underline hover:text-primary-950" href="{% url 'dataset' pk=data_declaration.dataset.id %}">
                             {{ data_declaration.dataset }}</a>
                     </td>
                 </tr>
