@@ -167,6 +167,9 @@ class Dataset(CoreTrackedModel, NotifyMixin):
     def __str__(self):
         return self.title
 
+    def related_entity_display(self) -> str:
+        return f"Dataset: {self}"
+
     def get_absolute_url(self):
         return reverse("dataset", args=[str(self.pk)])
 
@@ -342,10 +345,10 @@ class Dataset(CoreTrackedModel, NotifyMixin):
         dispatch_in_app = user.notification_setting.send_in_app
 
         if verb == NotificationVerb.embargo_end:
-            msg = f"Embargo for {obj.dataset.title} is ending."
+            msg = "Embargo is ending."
             on = obj.embargo_date
         else:
-            msg = f"Storage duration for {obj.dataset.title} is ending."
+            msg = "Storage duration is ending."
             on = obj.end_of_storage_duration
 
         logger.info(f"Creating a notification for {user} : {msg}")

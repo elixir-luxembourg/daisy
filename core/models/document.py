@@ -78,6 +78,9 @@ class Document(CoreModel, NotifyMixin):
     def display_name(self) -> str:
         return f"{self.content_object} | {self.shortname}"
 
+    def related_entity_display(self) -> str:
+        return f"{self.content_type.name.title()}: {self.content_object}"
+
     def __str__(self):
         return f"{self.content.name} ({self.content_object})"
 
@@ -128,7 +131,7 @@ class Document(CoreModel, NotifyMixin):
         dispatch_by_email = user.notification_setting.send_email
         dispatch_in_app = user.notification_setting.send_in_app
 
-        msg = f"The Document {obj.shortname} is expiring."
+        msg = f"The document {obj.shortname} is expiring."
         on = obj.expiry_date
 
         logger.info(f"Creating a notification for {user} : {msg}")

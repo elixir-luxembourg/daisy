@@ -220,6 +220,9 @@ class Project(CoreTrackedModel, NotifyMixin):
     def __str__(self):
         return self.acronym or self.title or "undefined"
 
+    def related_entity_display(self) -> str:
+        return f"Project: {self}"
+
     def get_absolute_url(self):
         return reverse("project", args=[str(self.pk)])
 
@@ -375,10 +378,10 @@ class Project(CoreTrackedModel, NotifyMixin):
         dispatch_in_app = user.notification_setting.send_in_app
 
         if verb == NotificationVerb.start:
-            msg = f"The project {obj.title} is starting."
+            msg = "The project is starting."
             on = obj.start_date
         else:
-            msg = f"The project {obj.title} is ending."
+            msg = "The project is ending."
             on = obj.end_date
 
         logger.info(f"Creating a notification for {user} : {msg}")
